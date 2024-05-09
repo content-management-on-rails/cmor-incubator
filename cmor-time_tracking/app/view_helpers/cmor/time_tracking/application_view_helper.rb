@@ -1,5 +1,12 @@
 module Cmor
   module TimeTracking
+    # Usage:
+    #
+    #    # app/controllers/application_controller.rb
+    #    class ApplicationController < ActionController::Base
+    #      view_helper Cmor::TimeTracking::ApplicationViewHelper, as: :cmor_time_tracking_helper
+    #    end
+    #
     class ApplicationViewHelper < Rao::ViewHelper::Base
       def render_items_report(collection: nil, title: nil, collapse: false)
         collection ||= Cmor::TimeTracking::Item.all
@@ -10,8 +17,12 @@ module Cmor
         render(result: result, title: title, collapse_css_class: collapse_css_class)
       end
 
-      def render_project_report(resource:)
-        result = Cmor::TimeTracking::ProjectReportService.call(project: resource)
+      # Usage:
+      #
+      #    # app/views/your_controller/show.html.erb
+      #    <%= cmor_time_tracking_helper.render_project_report(resource: @project) %>
+      def render_project_report(resource:, visibility: :all)
+        result = Cmor::TimeTracking::ProjectReportService.call(project: resource, visibility: visibility)
         render(result: result)
       end
 

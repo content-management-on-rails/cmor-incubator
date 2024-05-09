@@ -69,6 +69,12 @@ en:
         external_actions: External actions
         external_state: External state
         items_count: Items
+        items_billable_hours: Billable hours
+        items_billed_hours: Billed hours
+        items_confirmed_hours: Confirmed hours
+        items_draft_hours: Draft hours
+        items_hours: Hours
+        items_not_billable hours: Not billable hours
         summary: Summary
         project_id: Project
         project: Project

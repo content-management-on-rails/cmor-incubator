@@ -7,7 +7,9 @@
 = table.column :month, sort: true
 = table.timestamp :start_at, sort: true
 = table.timestamp :end_at, sort: true
-= table.column :duration_in_hours, sort: { column_name: "cmor_time_tracking_items.duration" }
+= table.column :duration_in_hours, sort: { column_name: "cmor_time_tracking_items.duration" } do |resource|
+  - capture_haml do
+    = number_to_human(resource.duration_in_hours, precision: 3, significant: false)
 = table.column :external_issue_identifier, sort: true do |resource|
   - capture_haml do
     - if resource.external_issue_identifier.present?

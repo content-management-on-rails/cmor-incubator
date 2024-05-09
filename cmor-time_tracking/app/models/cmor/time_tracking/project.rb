@@ -15,6 +15,10 @@ module Cmor::TimeTracking
 
     scope :owned_by_any, ->(*owners) { where(owner: owners.flatten) }
 
+    def owned_by_any(*owners)
+      owners.flatten.include?(owner)
+    end
+
     def human
       identifier
     end

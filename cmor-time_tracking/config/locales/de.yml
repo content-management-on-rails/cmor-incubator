@@ -69,6 +69,12 @@ de:
         external_actions: Externe Aktionen
         external_state: Externer Status
         items_count: Zeitbuchungen
+        items_billable_hours: Abrechenbare Stunden
+        items_billed_hours: Abgerechnete Stunden
+        items_confirmed_hours: Bestätigte Stunden
+        items_draft_hours: Entwurf Stunden
+        items_hours: Stunden
+        items_not_billable hours: Nicht abrechenbare Stunden
         project_id: Projekt
         project: Projekt
         summary: Zusammenfassung
